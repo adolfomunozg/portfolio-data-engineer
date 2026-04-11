@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adolfo Muñoz – Senior Data Engineer & Technical Lead</title>
+  <meta name="description" content="Senior Data Engineer & Technical Lead with 7+ years. Azure Databricks, PySpark, GCP BigQuery, ETL/ELT pipelines, Data Governance. Mining industry specialist. Santiago, Chile." />
+  <meta name="keywords" content="Data Engineer, Technical Lead, Azure Databricks, PySpark, BigQuery, ETL, ELT, Data Governance, Data Lakehouse, Apache Spark, Python, SQL, Mining, Chile, Remote" />
+  <meta property="og:title" content="Adolfo Muñoz – Senior Data Engineer & Technical Lead" />
+  <meta property="og:description" content="7+ years building scalable data platforms. Azure, GCP, Databricks specialist." />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d1117; --bg2: #161b22; --bg3: #21262d;
+      --accent: #00d4ff; --accent2: #0096cc;
+      --green: #3fb950; --orange: #f0883e;
+      --text: #e6edf3; --muted: #8b949e; --border: #30363d;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.6; }
+
+    /* SCROLL PROGRESS */
+    #progress-bar {
+      position:fixed; top:0; left:0; height:3px; width:0%;
+      background:linear-gradient(90deg,var(--accent),var(--green));
+      z-index:200; transition:width 0.1s;
+    }
+
+    /* NAV */
+    nav {
+      position:fixed; top:3px; width:100%; background:rgba(13,17,23,0.92);
+      backdrop-filter:blur(12px); border-bottom:1px solid var(--border);
+      z-index:100; padding:0 2rem;
+      display:flex; align-items:center; justify-content:space-between; height:58px;
+    }
+    .nav-logo { font-family:'JetBrains Mono',monospace; color:var(--accent); font-size:0.85rem; }
+    .nav-links { display:flex; gap:1.2rem; align-items:center; }
+    .nav-links a {
+      color:var(--muted); text-decoration:none; font-size:0.82rem;
+      transition:color 0.2s; padding:0.2rem 0; border-bottom:2px solid transparent;
+    }
+    .nav-links a.active, .nav-links a:hover { color:var(--accent); border-bottom-color:var(--accent); }
+    .lang-btn {
+      background:var(--bg3); border:1px solid var(--border); color:var(--accent);
+      padding:0.28rem 0.75rem; border-radius:20px; cursor:pointer;
+      font-family:'JetBrains Mono',monospace; font-size:0.72rem; transition:all 0.2s;
+    }
+    .lang-btn:hover { background:var(--accent); color:var(--bg); }
+    .pdf-btn {
+      background:var(--green); border:none; color:var(--bg);
+      padding:0.28rem 0.75rem; border-radius:20px; cursor:pointer;
+      font-size:0.72rem; font-weight:700; transition:all 0.2s; text-decoration:none;
+      display:inline-flex; align-items:center; gap:0.3rem;
+    }
+    .pdf-btn:hover { background:#5cdb7a; }
+
+    /* HERO */
+    .hero {
+      min-height:100vh; display:flex; align-items:center; justify-content:center;
+      padding:6rem 2rem 4rem; position:relative; overflow:hidden;
+      background:radial-gradient(ellipse at 20% 50%,rgba(0,212,255,0.09) 0%,transparent 60%),
+                 radial-gradient(ellipse at 80% 20%,rgba(63,185,80,0.06) 0%,transparent 50%);
+    }
+    .hero-grid {
+      position:absolute; inset:0; opacity:0.025;
+      background-image:linear-gradient(var(--accent) 1px,transparent 1px),
+                       linear-gradient(90deg,var(--accent) 1px,transparent 1px);
+      background-size:40px 40px;
+    }
+    .hero-content { max-width:920px; width:100%; position:relative; }
+    .hero-top { display:flex; align-items:flex-start; gap:2rem; flex-wrap:wrap; }
+    .avatar {
+      width:90px; height:90px; border-radius:50%;
+      background:linear-gradient(135deg,var(--accent),var(--green));
+      display:flex; align-items:center; justify-content:center;
+      font-size:2rem; font-weight:800; color:var(--bg); flex-shrink:0;
+      border:3px solid rgba(0,212,255,0.3); box-shadow:0 0 30px rgba(0,212,255,0.2);
+    }
+    .hero-main { flex:1; }
+    .hero-tag {
+      display:inline-flex; align-items:center; gap:0.5rem;
+      background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.3);
+      color:var(--accent); padding:0.3rem 0.9rem; border-radius:20px;
+      font-family:'JetBrains Mono',monospace; font-size:0.74rem; margin-bottom:1rem;
+    }
+    .dot { width:6px; height:6px; border-radius:50%; animation:pulse 2s infinite; }
+    .dot-green { background:var(--green); }
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+    .availability-tag {
+      display:inline-flex; align-items:center; gap:0.4rem; margin-left:0.5rem;
+      background:rgba(63,185,80,0.1); border:1px solid rgba(63,185,80,0.3);
+      color:var(--green); padding:0.3rem 0.9rem; border-radius:20px;
+      font-family:'JetBrains Mono',monospace; font-size:0.74rem;
+    }
+    .hero h1 { font-size:clamp(2.2rem,5.5vw,4rem); font-weight:800; line-height:1.1; margin-bottom:0.4rem; }
+    .hero h1 span { color:var(--accent); }
+    .hero-subtitle {
+      font-family:'JetBrains Mono',monospace; font-size:clamp(0.9rem,2vw,1.2rem);
+      color:var(--muted); margin-bottom:1.2rem; min-height:1.8rem;
+    }
+    .cursor { border-right:2px solid var(--accent); animation:blink 0.7s infinite; }
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+    .hero-summary { max-width:620px; color:var(--muted); font-size:0.95rem; margin-bottom:1.8rem; line-height:1.8; }
+    .hero-metrics { display:flex; gap:2rem; flex-wrap:wrap; margin-bottom:2rem; }
+    .metric { text-align:center; }
+    .metric-num { font-size:1.9rem; font-weight:800; color:var(--accent); font-family:'JetBrains Mono',monospace; }
+    .metric-label { font-size:0.72rem; color:var(--muted); }
+    .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+    .btn-primary {
+      background:var(--accent); color:var(--bg); padding:0.7rem 1.8rem;
+      border:none; border-radius:8px; font-weight:700; cursor:pointer;
+      text-decoration:none; font-size:0.88rem; transition:all 0.2s;
+      display:inline-flex; align-items:center; gap:0.5rem;
+    }
+    .btn-primary:hover { background:#33ddff; transform:translateY(-2px); box-shadow:0 8px 25px rgba(0,212,255,0.3); }
+    .btn-outline {
+      background:transparent; color:var(--text); padding:0.7rem 1.8rem;
+      border:1px solid var(--border); border-radius:8px; font-weight:600;
+      cursor:pointer; text-decoration:none; font-size:0.88rem; transition:all 0.2s;
+      display:inline-flex; align-items:center; gap:0.5rem;
+    }
+    .btn-outline:hover { border-color:var(--accent); color:var(--accent); }
+
+    /* SECTIONS */
+    section { padding:5rem 2rem; max-width:1000px; margin:0 auto; }
+    .section-header { margin-bottom:2.5rem; }
+    .section-tag { font-family:'JetBrains Mono',monospace; color:var(--accent); font-size:0.78rem; margin-bottom:0.4rem; }
+    h2 { font-size:1.8rem; font-weight:700; }
+    .divider { width:45px; height:3px; background:var(--accent); border-radius:2px; margin-top:0.6rem; }
+
+    /* SKILLS WITH LEVELS */
+    .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+    .skill-card {
+      background:var(--bg2); border:1px solid var(--border); border-radius:12px;
+      padding:1.4rem; transition:all 0.2s;
+    }
+    .skill-card:hover { border-color:var(--accent); transform:translateY(-3px); }
+    .skill-card-title { font-weight:700; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem; font-size:0.92rem; }
+    .skill-tags { display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .tag {
+      background:var(--bg3); border:1px solid var(--border); color:var(--muted);
+      padding:0.22rem 0.65rem; border-radius:6px; font-size:0.74rem;
+      font-family:'JetBrains Mono',monospace; transition:all 0.2s;
+    }
+    .tag.expert { border-color:rgba(0,212,255,0.5); color:var(--accent); background:rgba(0,212,255,0.08); }
+    .tag.mid { border-color:rgba(63,185,80,0.4); color:var(--green); background:rgba(63,185,80,0.07); }
+    .tag.learning { border-color:rgba(240,136,62,0.4); color:var(--orange); background:rgba(240,136,62,0.07); border-style:dashed; }
+    .tag:hover { opacity:0.85; }
+    .level-legend { display:flex; gap:1rem; margin-bottom:1.5rem; flex-wrap:wrap; }
+    .legend-item { display:flex; align-items:center; gap:0.4rem; font-size:0.74rem; color:var(--muted); }
+    .legend-dot { width:8px; height:8px; border-radius:50%; }
+
+    /* ACHIEVEMENT BANNER */
+    .achievement-banner {
+      background:linear-gradient(135deg,rgba(0,212,255,0.08),rgba(63,185,80,0.05));
+      border:1px solid rgba(0,212,255,0.25); border-radius:12px;
+      padding:1.5rem 2rem; margin-bottom:2.5rem;
+      display:flex; align-items:center; gap:2rem; flex-wrap:wrap;
+    }
+    .ach-num { font-size:3rem; font-weight:800; color:var(--accent); font-family:'JetBrains Mono',monospace; line-height:1; }
+    .ach-text { font-size:0.9rem; color:var(--text); max-width:400px; }
+    .ach-label { color:var(--muted); font-size:0.8rem; }
+
+    /* TIMELINE */
+    .timeline { position:relative; padding-left:2rem; }
+    .timeline::before {
+      content:''; position:absolute; left:0; top:0; bottom:0; width:2px;
+      background:linear-gradient(to bottom,var(--accent),transparent);
+    }
+    .timeline-item { position:relative; margin-bottom:2.5rem; }
+    .timeline-dot {
+      position:absolute; left:-2.45rem; top:0.4rem; width:12px; height:12px;
+      border-radius:50%; background:var(--accent); border:3px solid var(--bg);
+      box-shadow:0 0 10px rgba(0,212,255,0.5);
+    }
+    .timeline-item.current .timeline-dot { width:14px; height:14px; left:-2.55rem; animation:pulse 2s infinite; }
+    .timeline-card {
+      background:var(--bg2); border:1px solid var(--border); border-radius:12px;
+      padding:1.4rem; transition:border-color 0.2s;
+    }
+    .timeline-card:hover { border-color:var(--accent); }
+    .timeline-header { display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.6rem; }
+    .timeline-role { font-weight:700; font-size:0.97rem; }
+    .timeline-company { color:var(--accent); font-size:0.88rem; font-weight:600; }
+    .timeline-date {
+      font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:var(--muted);
+      background:var(--bg3); padding:0.18rem 0.65rem; border-radius:20px;
+      border:1px solid var(--border); white-space:nowrap; height:fit-content;
+    }
+    .impact-badge {
+      display:inline-flex; align-items:center; gap:0.3rem;
+      background:rgba(63,185,80,0.12); border:1px solid rgba(63,185,80,0.3);
+      color:var(--green); padding:0.18rem 0.65rem; border-radius:6px;
+      font-size:0.74rem; font-family:'JetBrains Mono',monospace; font-weight:700; margin-bottom:0.8rem;
+    }
+    .timeline-achievements { margin-top:0.6rem; }
+    .timeline-achievements li {
+      color:var(--muted); font-size:0.85rem; margin-bottom:0.45rem;
+      padding-left:1.2rem; position:relative; list-style:none;
+    }
+    .timeline-achievements li::before { content:'▸'; position:absolute; left:0; color:var(--accent); }
+    .highlight { color:var(--accent); font-weight:600; }
+    .tech-stack { display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:0.9rem; }
+    .tech-pill {
+      background:rgba(0,212,255,0.07); border:1px solid rgba(0,212,255,0.18);
+      color:var(--accent); padding:0.12rem 0.55rem; border-radius:4px;
+      font-size:0.7rem; font-family:'JetBrains Mono',monospace;
+    }
+
+    /* EDUCATION */
+    .edu-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.2rem; }
+    .edu-card {
+      background:var(--bg2); border:1px solid var(--border); border-radius:12px;
+      padding:1.4rem; transition:all 0.2s;
+    }
+    .edu-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+    .edu-degree { font-weight:700; margin-bottom:0.25rem; font-size:0.9rem; }
+    .edu-school { color:var(--accent); font-size:0.84rem; margin-bottom:0.2rem; }
+    .edu-year { color:var(--muted); font-size:0.77rem; font-family:'JetBrains Mono',monospace; }
+    .edu-detail { margin-top:0.5rem; font-size:0.78rem; color:var(--muted); }
+
+    /* CERTS */
+    .cert-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0.9rem; margin-top:1.2rem; }
+    .cert-card {
+      background:var(--bg2); border:1px solid var(--border); border-radius:10px;
+      padding:1rem; display:flex; align-items:center; gap:0.8rem; transition:all 0.2s;
+    }
+    .cert-card:hover { border-color:var(--accent); }
+    .cert-icon { font-size:1.6rem; }
+    .cert-name { font-weight:600; font-size:0.82rem; }
+    .cert-issuer { color:var(--muted); font-size:0.72rem; }
+
+    /* EXPANDING SKILLS */
+    .expanding-section {
+      background:linear-gradient(135deg,rgba(240,136,62,0.06),transparent);
+      border:1px solid rgba(240,136,62,0.2); border-radius:12px; padding:1.5rem; margin-top:1.5rem;
+    }
+    .expanding-title { color:var(--orange); font-size:0.82rem; font-family:'JetBrains Mono',monospace; margin-bottom:0.8rem; }
+
+    /* CONTACT */
+    .contact-section {
+      background:linear-gradient(135deg,rgba(0,212,255,0.05),rgba(63,185,80,0.03));
+      border:1px solid var(--border); border-radius:16px; padding:3rem; text-align:center;
+    }
+    .contact-links { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1.8rem; }
+    .contact-link {
+      display:flex; align-items:center; gap:0.55rem; color:var(--muted);
+      text-decoration:none; font-size:0.86rem; padding:0.55rem 1.1rem;
+      border:1px solid var(--border); border-radius:8px; transition:all 0.2s; background:var(--bg);
+    }
+    .contact-link:hover { border-color:var(--accent); color:var(--accent); }
+
+    footer { text-align:center; padding:2rem; color:var(--muted); font-size:0.77rem; border-top:1px solid var(--border); font-family:'JetBrains Mono',monospace; }
+
+    /* SCROLL FADE */
+    .fade-in { opacity:0; transform:translateY(28px); transition:opacity 0.55s,transform 0.55s; }
+    .fade-in.visible { opacity:1; transform:translateY(0); }
+
+    /* BACK TO TOP */
+    #back-top {
+      position:fixed; bottom:2rem; right:2rem; background:var(--accent); color:var(--bg);
+      width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+      cursor:pointer; border:none; font-size:1.1rem; opacity:0; transition:opacity 0.3s;
+      z-index:90; box-shadow:0 4px 15px rgba(0,212,255,0.3);
+    }
+    #back-top.show { opacity:1; }
+
+    /* ============================================================
+       PRINT / PDF — Comprehensive override
+       Strategy: redefine CSS variables so ALL existing styles
+       automatically inherit the light theme.
+    ============================================================ */
+    @media print {
+      @page {
+        size: A4;
+        margin: 1.8cm 1.6cm 1.5cm 1.6cm;
+      }
+
+      /* 1. Override all CSS variables → light theme */
+      :root {
+        --bg:     #ffffff !important;
+        --bg2:    #f6f6f6 !important;
+        --bg3:    #eeeeee !important;
+        --accent: #006699 !important;
+        --accent2:#004477 !important;
+        --green:  #166534 !important;
+        --orange: #92400e !important;
+        --text:   #111111 !important;
+        --muted:  #555555 !important;
+        --border: #d0d0d0 !important;
+      }
+
+      /* 2. Global reset */
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+      }
+
+      /* 3. Hide: nav, interactive, decorative */
+      nav, #progress-bar, #back-top,
+      .hero-grid, .hero-tag, .availability-tag,
+      .hero-btns, .cursor, .lang-btn, .pdf-btn,
+      .hero-subtitle { display: none !important; }
+
+      /* 4. Body */
+      body {
+        background: #fff !important;
+        color: #111 !important;
+        font-size: 10pt !important;
+        line-height: 1.55 !important;
+      }
+
+      /* 5. Fix hero — THE main culprit of blank pages */
+      .hero {
+        min-height: auto !important;
+        height: auto !important;
+        padding: 1.2rem 0 0.8rem !important;
+        background: none !important;
+        page-break-after: avoid;
+      }
+      .hero-content { max-width: 100% !important; }
+      .hero-top { gap: 1.2rem !important; }
+
+      /* 6. Avatar */
+      .avatar {
+        width: 64px !important;
+        height: 64px !important;
+        font-size: 1.3rem !important;
+        background: #006699 !important;
+        color: white !important;
+        border: 2px solid #006699 !important;
+      }
+
+      /* 7. Hero text */
+      .hero h1 { font-size: 20pt !important; color: #111 !important; margin-bottom: 0.3rem !important; }
+      .hero h1 span { color: #006699 !important; }
+      .hero-summary { color: #333 !important; font-size: 9.5pt !important; max-width: 100% !important; margin-bottom: 0.8rem !important; }
+      .metric-num { color: #006699 !important; font-size: 1.5rem !important; }
+      .metric-label { color: #555 !important; }
+
+      /* 8. Achievement banner */
+      .achievement-banner {
+        background: #e8f4ff !important;
+        border: 1px solid #006699 !important;
+        padding: 0.8rem 1.2rem !important;
+        margin-bottom: 1rem !important;
+      }
+      .ach-num { color: #006699 !important; font-size: 2rem !important; }
+      .ach-label { color: #555 !important; }
+      .ach-text { color: #222 !important; font-size: 9pt !important; }
+
+      /* 9. Sections */
+      section { padding: 0.7rem 0 !important; max-width: 100% !important; }
+      .section-tag { color: #006699 !important; font-size: 7.5pt !important; }
+      h2 { font-size: 13pt !important; color: #111 !important; margin-bottom: 0.2rem !important; }
+      .divider { background: #006699 !important; margin-top: 0.3rem !important; margin-bottom: 0.8rem !important; }
+
+      /* 10. Show all fade-in */
+      .fade-in { opacity: 1 !important; transform: none !important; }
+
+      /* 11. Level legend */
+      .level-legend { display: none !important; }
+
+      /* 12. Skills */
+      .skills-grid { gap: 0.5rem !important; }
+      .skill-card { background: #f9f9f9 !important; border-color: #ddd !important; padding: 0.7rem !important; page-break-inside: avoid; }
+      .skill-card-title { color: #111 !important; font-size: 9pt !important; }
+      .tag         { background: #f0f0f0 !important; border-color: #ccc !important; color: #333 !important; font-size: 7pt !important; }
+      .tag.expert  { background: #e0f2ff !important; border-color: #006699 !important; color: #006699 !important; }
+      .tag.mid     { background: #dcfce7 !important; border-color: #16a34a !important; color: #166534 !important; }
+      .tag.learning{ background: #fff7ed !important; border-color: #ea580c !important; color: #92400e !important; border-style: dashed !important; }
+
+      /* 13. Expanding section */
+      .expanding-section { background: #fff8e8 !important; border-color: #d4a017 !important; padding: 0.8rem !important; margin-top: 0.8rem !important; }
+      .expanding-title { color: #92400e !important; font-size: 8pt !important; }
+
+      /* 14. Timeline */
+      .timeline::before { background: #006699 !important; }
+      .timeline-dot { background: #006699 !important; border-color: white !important; }
+      .timeline-card { background: #fafafa !important; border-color: #ddd !important; padding: 0.8rem !important; page-break-inside: avoid; }
+      .timeline-role { color: #111 !important; font-size: 10pt !important; }
+      .timeline-company { color: #006699 !important; }
+      .timeline-date { background: #f0f0f0 !important; border-color: #ccc !important; color: #555 !important; }
+      .impact-badge { background: #dcfce7 !important; border-color: #16a34a !important; color: #166534 !important; }
+      .timeline-achievements li { color: #333 !important; font-size: 9pt !important; }
+      .timeline-achievements li::before { color: #006699 !important; }
+      .highlight { color: #006699 !important; }
+      .tech-pill { background: #e0f2ff !important; border-color: #006699 !important; color: #006699 !important; font-size: 7pt !important; }
+
+      /* 15. Education */
+      .edu-grid { gap: 0.5rem !important; }
+      .edu-card { background: #fafafa !important; border-color: #ddd !important; padding: 0.8rem !important; page-break-inside: avoid; }
+      .edu-degree { color: #111 !important; font-size: 9pt !important; }
+      .edu-school { color: #006699 !important; }
+      .edu-year, .edu-detail { color: #555 !important; font-size: 8pt !important; }
+      .cert-grid { gap: 0.5rem !important; margin-top: 0.6rem !important; }
+      .cert-card { background: #fafafa !important; border-color: #ddd !important; padding: 0.7rem !important; page-break-inside: avoid; }
+      .cert-name { color: #111 !important; font-size: 8.5pt !important; }
+      .cert-issuer { color: #555 !important; font-size: 7.5pt !important; }
+
+      /* 16. Contact */
+      .contact-section { background: #e8f4ff !important; border-color: #b3d9ee !important; padding: 1.2rem !important; }
+      .contact-links { gap: 0.5rem !important; margin-top: 0.8rem !important; }
+      .contact-link { background: white !important; border-color: #ccc !important; color: #333 !important; padding: 0.35rem 0.8rem !important; font-size: 8.5pt !important; }
+
+      /* 17. Footer */
+      footer { display: block !important; padding: 0.5rem 0 !important; font-size: 7.5pt !important; color: #777 !important; border-top: 1px solid #ddd !important; }
+      footer a { color: #006699 !important; }
+
+      /* 18. Page break hints */
+      #experience { page-break-before: always; }
+      #education  { page-break-before: auto; }
+      #contact    { page-break-before: auto; }
+    }
+    @media (max-width:768px) {
+      .nav-links a,.pdf-btn { display:none; }
+      section { padding:3rem 1.2rem; }
+      .hero-top { flex-direction:column; gap:1rem; }
+    }
+  </style>
+</head>
+<body>
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">$ adolfo<span style="color:var(--green)">@</span>data-engineer</div>
+  <div class="nav-links">
+    <a href="#skills" data-en="Skills" data-es="Habilidades">Skills</a>
+    <a href="#experience" data-en="Experience" data-es="Experiencia">Experience</a>
+    <a href="#education" data-en="Education" data-es="Educación">Education</a>
+    <a href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
+    <button class="lang-btn" onclick="toggleLang()">ES / EN</button>
+    <a href="#" onclick="window.print();return false;" class="pdf-btn">⬇ PDF</a>
+  </div>
+</nav>
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-top">
+      <div class="avatar">AM</div>
+      <div class="hero-main">
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+          <div class="hero-tag"><span class="dot dot-green"></span><span data-en="Open to Remote / Hybrid · Available Now" data-es="Disponible Remote / Híbrido · Desde Ya">Open to Remote / Hybrid · Available Now</span></div>
+        </div>
+        <h1>Adolfo<br/><span>Muñoz</span></h1>
+        <div class="hero-subtitle"><span id="typed-text"></span><span class="cursor"> </span></div>
+        <p class="hero-summary"
+          data-en="Senior Data Engineer & Technical Lead with 7+ years designing scalable data platforms. Specialist in Azure Databricks, Spark pipelines, ETL/ELT orchestration and data governance in the mining and industrial sector. Achieved 40%+ efficiency gains leading multidisciplinary teams at Antofagasta Minerals."
+          data-es="Senior Data Engineer y Líder Técnico con más de 7 años diseñando plataformas de datos escalables. Especialista en Azure Databricks, pipelines Spark, orquestación ETL/ELT y gobierno de datos en minería e industria. Logré más de 40% de mejora en eficiencia liderando equipos en Antofagasta Minerals.">
+          Senior Data Engineer &amp; Technical Lead with 7+ years designing scalable data platforms. Specialist in Azure Databricks, Spark pipelines, ETL/ELT orchestration and data governance in the mining and industrial sector.
+        </p>
+        <div class="hero-metrics">
+          <div class="metric"><div class="metric-num">7+</div><div class="metric-label" data-en="Years in Data" data-es="Años en Datos">Years in Data</div></div>
+          <div class="metric"><div class="metric-num">40%+</div><div class="metric-label" data-en="Efficiency Gains" data-es="Mejora Eficiencia">Efficiency Gains</div></div>
+          <div class="metric"><div class="metric-num">3</div><div class="metric-label" data-en="Cloud Platforms" data-es="Clouds">Cloud Platforms</div></div>
+          <div class="metric"><div class="metric-num">5+</div><div class="metric-label" data-en="Industries" data-es="Industrias">Industries</div></div>
+        </div>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary" data-en="↓ Contact Me" data-es="↓ Contáctame">↓ Contact Me</a>
+          <a href="https://www.linkedin.com/in/adolfo-esteban-muñoz-gutierrez" target="_blank" class="btn-outline">LinkedIn ↗</a>
+          <a href="https://github.com/adolfomunozg" target="_blank" class="btn-outline">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENT BANNER -->
+<div style="max-width:1000px;margin:0 auto;padding:0 2rem;">
+  <div class="achievement-banner fade-in">
+    <div><div class="ach-num">40%+</div><div class="ach-label" data-en="Efficiency Gain" data-es="Mejora Eficiencia">Efficiency Gain</div></div>
+    <div class="ach-text">
+      <strong data-en="Key Achievement at AMSA:" data-es="Logro clave en AMSA:">Key Achievement at AMSA:</strong>
+      <span data-en=" Reduced report generation time by over 40% through Databricks pipeline optimization and ETL automation, directly impacting operational decision-making for Chile's largest copper miner." data-es=" Reduje el tiempo de generación de reportes en más de un 40% mediante optimización de pipelines en Databricks y automatización ETL, impactando directamente en la toma de decisiones operacionales de la mayor minera de cobre de Chile."> Reduced report generation time by over 40% through Databricks pipeline optimization and ETL automation, impacting operational decisions at Chile's largest copper miner.</span>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <div class="section-tag">// 01</div>
+    <h2 data-en="Tech Stack" data-es="Stack Tecnológico">Tech Stack</h2>
+    <div class="divider"></div>
+    <div class="level-legend" style="margin-top:1rem;">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div> <span data-en="Expert (used in production)" data-es="Experto (usado en producción)">Expert</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> <span data-en="Proficient" data-es="Competente">Proficient</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div> <span data-en="Expanding" data-es="Expandiendo">Expanding</span></div>
+    </div>
+  </div>
+  <div class="skills-grid fade-in">
+    <div class="skill-card">
+      <div class="skill-card-title">☁️ <span data-en="Cloud Platforms" data-es="Plataformas Cloud">Cloud Platforms</span></div>
+      <div class="skill-tags">
+        <span class="tag expert">Azure Databricks</span>
+        <span class="tag expert">Azure Data Factory</span>
+        <span class="tag expert">GCP BigQuery</span>
+        <span class="tag mid">Google Dataflow</span>
+        <span class="tag mid">Azure DevOps</span>
+        <span class="tag mid">IBM Cloud</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">🔧 <span data-en="Languages" data-es="Lenguajes">Languages</span></div>
+      <div class="skill-tags">
+        <span class="tag expert">Python</span>
+        <span class="tag expert">PySpark</span>
+        <span class="tag expert">SQL</span>
+        <span class="tag mid">Apache Beam</span>
+        <span class="tag mid">Streamlit</span>
+        <span class="tag mid">Bash</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">🗄️ <span data-en="Data Storage" data-es="Almacenamiento">Data Storage</span></div>
+      <div class="skill-tags">
+        <span class="tag expert">Delta Lake</span>
+        <span class="tag expert">Data Lakehouse</span>
+        <span class="tag mid">SQL Server</span>
+        <span class="tag mid">PostgreSQL</span>
+        <span class="tag mid">Datamarts</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">🏗️ <span data-en="Architecture" data-es="Arquitectura">Architecture</span></div>
+      <div class="skill-tags">
+        <span class="tag expert">ETL/ELT Pipelines</span>
+        <span class="tag expert">Data Governance</span>
+        <span class="tag expert">Medallion Architecture</span>
+        <span class="tag mid">Data Lineage</span>
+        <span class="tag mid">Data Quality</span>
+        <span class="tag learning">dbt</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">🤝 <span data-en="Leadership" data-es="Liderazgo">Leadership</span></div>
+      <div class="skill-tags">
+        <span class="tag expert">Technical Lead</span>
+        <span class="tag expert">Scrum / Kanban</span>
+        <span class="tag expert">Code Review</span>
+        <span class="tag mid">Mentoring</span>
+        <span class="tag mid">Backlog Mgmt</span>
+        <span class="tag mid">Azure DevOps / Jira</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">🏭 <span data-en="Industry Domain" data-es="Dominio Industrial">Industry Domain</span></div>
+      <div class="skill-tags">
+        <span class="tag expert">Mining (AMSA)</span>
+        <span class="tag expert">PI System OSIsoft</span>
+        <span class="tag mid">Insurance / Fintech</span>
+        <span class="tag mid">Energy / Marketplace</span>
+        <span class="tag mid">Jmineops / Jigsaw</span>
+      </div>
+    </div>
+  </div>
+  <div class="expanding-section fade-in">
+    <div class="expanding-title" data-en="⚡ Currently Expanding" data-es="⚡ Expandiendo actualmente">⚡ Currently Expanding</div>
+    <div class="skill-tags">
+      <span class="tag learning">Apache Airflow</span>
+      <span class="tag learning">dbt Core</span>
+      <span class="tag learning">LangChain</span>
+      <span class="tag learning">LangGraph</span>
+      <span class="tag learning">Terraform</span>
+      <span class="tag learning">Docker / Kubernetes</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <div class="section-tag">// 02</div>
+    <h2 data-en="Experience" data-es="Experiencia">Experience</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="timeline fade-in">
+
+    <div class="timeline-item current">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-role" data-en="Technical Lead · Data Engineer & Scientist" data-es="Líder Técnico · Data Engineer & Scientist">Technical Lead · Data Engineer & Scientist</div>
+            <div class="timeline-company">Antofagasta Minerals (AMSA) – Globalconexus</div>
+          </div>
+          <span class="timeline-date" data-en="Jan 2024 – Present" data-es="Ene 2024 – Presente">Jan 2024 – Present</span>
+        </div>
+        <div class="impact-badge">↑ 40%+ report time reduction · Mining industry leader</div>
+        <ul class="timeline-achievements">
+          <li data-en="Led multidisciplinary team (Data Engineers, Scientists, BI) defining architecture, code reviews and technical standards for Chile's largest copper mining company." data-es="Lideré equipo multidisciplinario (Data Engineers, Scientists, BI) definiendo arquitectura, code reviews y estándares técnicos para la mayor minera de cobre de Chile.">Led multidisciplinary team defining architecture and technical standards for Chile's largest copper miner.</li>
+          <li><span class="highlight" data-en="Reduced report generation time by 40%+" data-es="Reduje el tiempo de generación de reportes en más de un 40%">Reduced report generation time by 40%+</span> <span data-en="through Databricks pipeline optimization and automated ETL/ELT orchestration." data-es="mediante optimización de pipelines en Databricks y orquestación ETL/ELT automatizada.">through Databricks pipeline optimization and automated ETL/ELT orchestration.</span></li>
+          <li data-en="Designed scalable Medallion Architecture with segregated dev/test/prod environments, ensuring data quality and traceability." data-es="Diseñé arquitectura Medallion escalable con ambientes dev/test/prod segregados, asegurando calidad y trazabilidad de datos.">Designed Medallion Architecture with dev/test/prod segregation and data governance standards.</li>
+          <li data-en="Evolved platform from descriptive analytics to reusable data products deployed to production continuously." data-es="Evolucioné la plataforma desde analítica descriptiva a productos de datos reutilizables con despliegues continuos.">Evolved platform from descriptive analytics to reusable data products with continuous deployments.</li>
+          <li data-en="Managed stakeholder requirements, backlog prioritization and sprint ceremonies using Azure DevOps + Jira." data-es="Gestioné requerimientos de stakeholders, priorización de backlog y ceremonias ágiles con Azure DevOps + Jira.">Managed stakeholder requirements and sprint ceremonies using Azure DevOps + Jira.</li>
+        </ul>
+        <div class="tech-stack">
+          <span class="tech-pill">Azure Databricks</span><span class="tech-pill">Data Factory</span>
+          <span class="tech-pill">PySpark</span><span class="tech-pill">Delta Lake</span>
+          <span class="tech-pill">PI System</span><span class="tech-pill">Azure DevOps</span><span class="tech-pill">Scrum</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-role" data-en="Senior Data Engineer" data-es="Data Engineer Senior">Senior Data Engineer</div>
+            <div class="timeline-company">Experis – Equifax</div>
+          </div>
+          <span class="timeline-date" data-en="Aug 2023 – Jan 2024" data-es="Ago 2023 – Ene 2024">Aug 2023 – Jan 2024</span>
+        </div>
+        <div class="impact-badge">↑ Critical B2B reporting pipelines on GCP</div>
+        <ul class="timeline-achievements">
+          <li data-en="Built high-volume data flows in Google Cloud (BigQuery, DataFlow, PySpark) supporting critical credit reporting processes for B2B clients." data-es="Construí flujos de datos de alto volumen en Google Cloud (BigQuery, DataFlow, PySpark) soportando procesos críticos de reporting crediticio para clientes B2B.">Built high-volume data flows in GCP supporting critical B2B credit reporting processes.</li>
+          <li data-en="Implemented automation and data visualization solutions reducing manual intervention in reporting workflows." data-es="Implementé soluciones de automatización y visualización de datos reduciendo intervención manual en flujos de reporte.">Implemented automation solutions reducing manual intervention in reporting workflows.</li>
+        </ul>
+        <div class="tech-stack">
+          <span class="tech-pill">GCP BigQuery</span><span class="tech-pill">Google Dataflow</span>
+          <span class="tech-pill">Apache Beam</span><span class="tech-pill">PySpark</span><span class="tech-pill">Python</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-role" data-en="Data Scientist Engineer – Senior Actuary" data-es="Data Scientist Engineer – Actuario Senior">Data Scientist Engineer – Senior Actuary</div>
+            <div class="timeline-company">HDI Seguros Chile</div>
+          </div>
+          <span class="timeline-date" data-en="Apr – Aug 2023" data-es="Abr – Ago 2023">Apr – Aug 2023</span>
+        </div>
+        <div class="impact-badge">↑ Spark ETL optimization · Analytics consulting</div>
+        <ul class="timeline-achievements">
+          <li data-en="Optimized Spark ETL processes and consulted on analytics team performance for one of Chile's top insurance companies." data-es="Optimicé procesos ETL con Spark y consulté sobre rendimiento del equipo de analytics en una de las principales aseguradoras de Chile.">Optimized Spark ETL processes and analytics team performance for Chile's top insurance company.</li>
+        </ul>
+        <div class="tech-stack"><span class="tech-pill">Spark</span><span class="tech-pill">Python</span><span class="tech-pill">SQL</span></div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-role" data-en="Data Scientist / Data Engineer" data-es="Data Scientist / Data Engineer">Data Scientist / Data Engineer</div>
+            <div class="timeline-company">Atria Energía</div>
+          </div>
+          <span class="timeline-date" data-en="Feb – Apr 2023" data-es="Feb – Abr 2023">Feb – Apr 2023</span>
+        </div>
+        <div class="impact-badge">↑ Corporate Data Lakehouse from scratch · Azure</div>
+        <ul class="timeline-achievements">
+          <li data-en="Designed and implemented corporate Data Lakehouse in Azure from scratch, enabling advanced analytics and strategic reporting." data-es="Diseñé e implementé Data Lakehouse corporativo en Azure desde cero, habilitando analítica avanzada y reporting estratégico.">Designed and implemented corporate Data Lakehouse in Azure from scratch, enabling advanced analytics.</li>
+          <li data-en="Developed predictive models and dashboards for C-level strategic decision-making in the energy sector." data-es="Desarrollé modelos predictivos y dashboards para decisiones estratégicas de nivel C en el sector energético.">Built predictive models and dashboards for C-level decision-making in the energy sector.</li>
+        </ul>
+        <div class="tech-stack"><span class="tech-pill">Azure</span><span class="tech-pill">Databricks</span><span class="tech-pill">SQL</span><span class="tech-pill">Python</span></div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-role" data-en="Data Analytics – Data Scientist" data-es="Data Analytics – Data Scientist">Data Analytics – Data Scientist</div>
+            <div class="timeline-company">Yapo.cl</div>
+          </div>
+          <span class="timeline-date" data-en="Jan 2022 – Jan 2023" data-es="Ene 2022 – Ene 2023">Jan 2022 – Jan 2023</span>
+        </div>
+        <div class="impact-badge">↑ ML at scale · Chile's largest marketplace</div>
+        <ul class="timeline-achievements">
+          <li data-en="Applied ML models at scale on marketplace datasets for Chile's largest classified ads platform, generating actionable business insights." data-es="Apliqué modelos ML a escala en datasets de marketplace para la mayor plataforma de clasificados de Chile, generando insights de negocio accionables.">Applied ML models at scale for Chile's largest classified platform, generating actionable insights.</li>
+          <li data-en="Translated multi-department data needs into reusable analytics solutions and dashboards." data-es="Traduje necesidades de datos de múltiples áreas en soluciones analíticas reutilizables y dashboards.">Translated multi-department needs into reusable analytics solutions and dashboards.</li>
+        </ul>
+        <div class="tech-stack"><span class="tech-pill">Python</span><span class="tech-pill">SQL</span><span class="tech-pill">ML</span><span class="tech-pill">Tableau</span></div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div>
+            <div class="timeline-role" data-en="Analytics Project Lead / Data Scientist Team Lead" data-es="Jefe Proyecto Analytics / Líder Data Scientist">Analytics Project Lead / Data Scientist Team Lead</div>
+            <div class="timeline-company">Datodinamico – Cliodinamica</div>
+          </div>
+          <span class="timeline-date" data-en="Jul 2017 – Jan 2022" data-es="Jul 2017 – Ene 2022">Jul 2017 – Jan 2022</span>
+        </div>
+        <div class="impact-badge">↑ 4+ years · Team building · Data products from scratch</div>
+        <ul class="timeline-achievements">
+          <li data-en="Managed full-cycle data projects from requirements to production, building and mentoring teams of analysts." data-es="Gestioné proyectos de datos de ciclo completo desde levantamiento hasta producción, construyendo y mentoreando equipos de analistas.">Managed full-cycle data projects to production; built and mentored analytics teams.</li>
+          <li data-en="Defined data quality standards: validations, monitoring rules and continuous improvement processes." data-es="Definí estándares de calidad de datos: validaciones, reglas de monitoreo y procesos de mejora continua.">Defined data quality standards: validations, monitoring and continuous improvement processes.</li>
+        </ul>
+        <div class="tech-stack"><span class="tech-pill">Python</span><span class="tech-pill">PySpark</span><span class="tech-pill">SQL</span><span class="tech-pill">Jupyter</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header fade-in">
+    <div class="section-tag">// 03</div>
+    <h2 data-en="Education & Certifications" data-es="Educación & Certificaciones">Education & Certifications</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="edu-grid fade-in">
+    <div class="edu-card">
+      <div class="edu-degree" data-en="Master's – Computer Engineering" data-es="Magíster en Ingeniería Informática">Master's – Computer Engineering</div>
+      <div class="edu-school">Universidad Andrés Bello</div>
+      <div class="edu-year">2024 – 2025</div>
+      <div class="edu-detail" data-en="MSc in Computer Engineering with specialization in data systems and software architecture." data-es="Magíster en Ingeniería Informática con especialización en sistemas de datos y arquitectura de software.">MSc in Computer Engineering with specialization in data systems and software architecture.</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree" data-en="Diploma – Software Engineering" data-es="Diplomado en Ingeniería de Software">Diploma – Software Engineering</div>
+      <div class="edu-school">Universidad Andrés Bello</div>
+      <div class="edu-year">2024 – 2025</div>
+      <div class="edu-detail" data-en="Software architecture, design patterns, agile methodologies, DevOps practices and quality engineering." data-es="Arquitectura de software, patrones de diseño, metodologías ágiles, DevOps y calidad del software.">Software architecture, design patterns, agile methodologies, DevOps practices and quality engineering.</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree" data-en="Diploma – Data Science" data-es="Diplomado en Ciencia de Datos">Diploma – Data Science</div>
+      <div class="edu-school">Universidad Andrés Bello</div>
+      <div class="edu-year">2024 – 2025</div>
+      <div class="edu-detail" data-en="Statistical modeling, machine learning, data visualization, Python for data analysis and business intelligence." data-es="Modelamiento estadístico, machine learning, visualización de datos, Python analítico e inteligencia de negocios.">Statistical modeling, machine learning, data visualization, Python for data analysis and business intelligence.</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree" data-en="AI & Data Science Specialization" data-es="Especialización IA & Data Science">AI & Data Science Specialization</div>
+      <div class="edu-school">IBM Academy</div>
+      <div class="edu-year">2024</div>
+      <div class="edu-detail" data-en="Data Scientist IBM Cloud · AI Platform IBM Cloud" data-es="Data Scientist IBM Cloud · IA Platform IBM Cloud">Data Scientist IBM Cloud · AI Platform IBM Cloud</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree" data-en="Data Science Certificate" data-es="Certificado en Data Science">Data Science Certificate</div>
+      <div class="edu-school">Desafío Latam</div>
+      <div class="edu-year">2020 – 2021</div>
+      <div class="edu-detail">Python · ML · SQL · Big Data (Hadoop & Spark)</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree" data-en="Advanced Python for Data" data-es="Python Avanzado para Datos">Advanced Python for Data</div>
+      <div class="edu-school">Pontificia Universidad Católica de Chile</div>
+      <div class="edu-year">2021</div>
+    </div>
+  </div>
+  <div class="cert-grid fade-in">
+    <div class="cert-card"><div class="cert-icon">🟦</div><div><div class="cert-name">Azure Databricks & Data Factory</div><div class="cert-issuer">Microsoft Azure</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🔵</div><div><div class="cert-name">Azure Fundamentals AI-900</div><div class="cert-issuer">Microsoft Azure</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🟥</div><div><div class="cert-name">GCP BigQuery</div><div class="cert-issuer">Google Cloud Platform</div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-section fade-in">
+    <div class="section-tag" style="margin-bottom:0.8rem">// 04</div>
+    <h2 data-en="Let's Build Together" data-es="Construyamos juntos">Let's Build Together</h2>
+    <p style="color:var(--muted);margin-top:0.8rem;max-width:480px;margin-left:auto;margin-right:auto;font-size:0.9rem"
+      data-en="Open to Senior Data Engineer and Technical Lead roles. Remote-friendly. Santiago, Chile (GMT-3)."
+      data-es="Abierto a roles de Senior Data Engineer y Líder Técnico. Trabajo remoto. Santiago, Chile (GMT-3).">
+      Open to Senior Data Engineer and Technical Lead roles. Remote-friendly. Santiago, Chile (GMT-3).
+    </p>
+    <div class="contact-links">
+      <a href="mailto:adolfomunozg@gmail.com" class="contact-link">📧 adolfomunozg@gmail.com</a>
+      <a href="https://www.linkedin.com/in/adolfo-esteban-muñoz-gutierrez" target="_blank" class="contact-link">💼 LinkedIn</a>
+      <a href="https://github.com/adolfomunozg" target="_blank" class="contact-link">🐱 GitHub</a>
+      <a href="tel:+56974555708" class="contact-link">📱 +56 9 7455 5708</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ATS OPTIMIZATION BLOCK
+     Visually hidden — fully readable by ATS scanners and parsers
+     ============================================================ -->
+<div aria-hidden="false" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;font-size:1px;color:transparent;">
+  <h1>Adolfo Esteban Muñoz Gutiérrez</h1>
+  <p>Senior Data Engineer | Technical Lead Data | Data Engineering Lead | Azure Databricks | PySpark | ETL ELT | Data Governance | GCP BigQuery | Python | SQL | Apache Spark | Mining Industry | Santiago Chile | Remote</p>
+  <p>Email: adolfomunozg@gmail.com | Phone: +56974555708 | LinkedIn: linkedin.com/in/adolfo-esteban-muñoz-gutierrez | GitHub: github.com/adolfomunozg</p>
+  <h2>Summary</h2>
+  <p>Senior Data Engineer and Technical Lead with 7 years of experience designing and building scalable data platforms. Master's degree in Computer Engineering from Universidad Andrés Bello. Expert in Azure Databricks, Azure Data Factory, PySpark, GCP BigQuery, Apache Beam, Dataflow, Delta Lake, Medallion Architecture, ETL ELT pipelines, data governance, data lineage, data quality. Led multidisciplinary teams of Data Engineers, Data Scientists, and BI analysts at Antofagasta Minerals AMSA, the largest copper mining company in Chile. Achieved 40% reduction in report generation time. Multi-cloud experience: Azure, GCP, IBM Cloud. Agile Scrum Kanban project management. Available for remote or hybrid work. Santiago, Chile, GMT-3.</p>
+  <h2>Skills</h2>
+  <p>Azure Databricks, Azure Data Factory ADF, GCP BigQuery, Google Cloud Platform, Apache Beam, Google Dataflow, IBM Cloud, Azure DevOps, Python, PySpark, SQL, Scala Spark, Streamlit, Bash, Delta Lake, Data Lakehouse, SQL Server, PostgreSQL, Datamarts, Data Warehouse, ETL ELT Pipelines, Data Governance, Data Lineage, Data Quality, Medallion Architecture, Git Version Control, Technical Lead, Scrum, Kanban, Code Review, Mentoring, Backlog Management, Jira, PI System OSIsoft, Jmineops Jigsaw, Machine Learning, Apache Airflow, dbt Core, Terraform, Docker, Kubernetes</p>
+  <h2>Work Experience</h2>
+  <h3>Technical Lead Data Engineer Scientist — Antofagasta Minerals AMSA Globalconexus — January 2024 to Present</h3>
+  <p>Technical leadership of multidisciplinary team including Data Engineers, Data Scientists, and BI analysts at Chile's largest copper mining company. Defined architecture, conducted code reviews, provided technical mentoring, and established development standards. Designed and orchestrated ETL ELT pipelines with Azure Databricks Spark and Azure Data Factory ensuring scalability and dev test prod environment segregation. Reduced report generation time by more than 40% through pipeline optimization and automation, directly impacting operational decision-making efficiency. Implemented data governance best practices including data traceability, lineage, model standardization, and version control in corporate Git repositories. Evolved platform from descriptive analytics to reusable data products with continuous deployments to production. Managed stakeholder requirements, backlog prioritization, and sprint ceremonies using Azure DevOps and Jira. Python, PySpark, Delta Lake, PI System, Scrum, Kanban.</p>
+  <h3>Senior Data Engineer — Experis Equifax — August 2023 to January 2024</h3>
+  <p>Built high-volume data flows in Google Cloud Platform GCP using BigQuery, Google Dataflow, Apache Beam, PySpark for critical B2B credit reporting processes at Equifax. Implemented automation and data visualization solutions reducing manual intervention in reporting workflows. Project management, Google Cloud, Python.</p>
+  <h3>Data Scientist Engineer Senior Actuary — HDI Seguros Chile — April 2023 to August 2023</h3>
+  <p>Optimized Spark ETL processes and consulted on analytics team performance for HDI Seguros, one of Chile's top insurance companies. IT project direction, ETL Spark optimization, analytics consulting. Python, Spark, SQL.</p>
+  <h3>Data Scientist Data Engineer — Atria Energía — February 2023 to April 2023</h3>
+  <p>Designed and implemented corporate Data Lakehouse in Azure from scratch, enabling advanced analytics and strategic reporting. Developed predictive models and dashboards for C-level strategic decision-making in the energy sector. Azure, Databricks, SQL, Python.</p>
+  <h3>Data Analytics Data Scientist — Yapo.cl — January 2022 to January 2023</h3>
+  <p>Applied machine learning models at scale on marketplace datasets for Chile's largest classified ads platform. Generated actionable business insights. Translated multi-department data needs into reusable analytics solutions. Python, SQL, Machine Learning, Tableau.</p>
+  <h3>Analytics Project Lead Data Scientist Team Lead — Datodinamico Cliodinamica — July 2017 to January 2022</h3>
+  <p>Managed full-cycle data projects from requirements gathering to production deployment. Built, coordinated, and mentored analytics teams. Defined data quality standards including validations, monitoring rules, and continuous improvement processes. Python, PySpark, SQL, Jupyter Notebook.</p>
+  <h3>Acquisitions Analyst — Gobernación Provincia San Antonio — July 2016 to December 2016</h3>
+  <p>Data collection and analysis for acquisition programs. Generated administrative and financial reports. SQL, Python, Jupyter Notebook.</p>
+  <h2>Education</h2>
+  <p>Master of Science MSc Computer Engineering — Universidad Andrés Bello — 2024 to 2025. Diplomas in Software Engineering and Data Science.</p>
+  <p>IBM Academy AI and Data Science Specialization — 2024. Data Scientist IBM Cloud. AI Platform IBM Cloud.</p>
+  <p>Advanced Python for Data Processing — Pontificia Universidad Católica de Chile — 2021.</p>
+  <p>Data Science Certificate — Desafío Latam — 2020 to 2021. Python, Machine Learning, SQL, Big Data, Hadoop, Spark.</p>
+  <p>Modeling Databases and SQL Server Queries — Pontificia Universidad Católica de Chile — 2018.</p>
+  <h2>Certifications</h2>
+  <p>Azure Databricks and Data Factory — Microsoft Azure. Azure AI Fundamentals AI-900 — Microsoft Azure 2023. GCP BigQuery — Google Cloud Platform. IBM Cloud AI Platform 2024.</p>
+  <h2>Languages</h2>
+  <p>Spanish native. English professional working proficiency.</p>
+  <h2>Location</h2>
+  <p>Ñuñoa, Santiago, Chile. GMT-3. Available for remote work, hybrid work, and relocation.</p>
+</div>
+
+<footer><p>Adolfo Muñoz · Senior Data Engineer & Technical Lead · <a href="https://github.com/adolfomunozg" style="color:var(--accent);text-decoration:none">github.com/adolfomunozg</a></p></footer>
+
+<script>
+  // PROGRESS BAR
+  window.addEventListener('scroll',()=>{
+    const s=document.documentElement;
+    const pct=(s.scrollTop/(s.scrollHeight-s.clientHeight))*100;
+    document.getElementById('progress-bar').style.width=pct+'%';
+    document.getElementById('back-top').classList.toggle('show',s.scrollTop>400);
+  });
+
+  // ACTIVE NAV
+  const sections=document.querySelectorAll('section[id],div[id="home"]');
+  const navLinks=document.querySelectorAll('.nav-links a[href^="#"]');
+  const obs2=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        navLinks.forEach(l=>{ l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id); });
+      }
+    });
+  },{threshold:0.4});
+  sections.forEach(s=>obs2.observe(s));
+
+  // LANG
+  let lang='en';
+  function toggleLang(){
+    lang=lang==='en'?'es':'en';
+    document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.getAttribute('data-'+lang));
+    resetTyped();
+  }
+
+  // TYPING
+  const titles={
+    en:['Senior Data Engineer','Technical Lead · Data','Azure Databricks Expert','ETL/ELT Architect','GCP & BigQuery Specialist'],
+    es:['Senior Data Engineer','Líder Técnico · Datos','Experto Azure Databricks','Arquitecto ETL/ELT','Especialista GCP & BigQuery']
+  };
+  let ti=0,ci=0,del=false;
+  function resetTyped(){ti=0;ci=0;del=false;}
+  function typeLoop(){
+    const arr=titles[lang];
+    const cur=arr[ti%arr.length];
+    const el=document.getElementById('typed-text');
+    if(!del){el.textContent=cur.substring(0,++ci);if(ci===cur.length){del=true;setTimeout(typeLoop,2000);return;}}
+    else{el.textContent=cur.substring(0,--ci);if(ci===0){del=false;ti++;}}
+    setTimeout(typeLoop,del?45:75);
+  }
+  typeLoop();
+
+  // FADE IN
+  const fadeObs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.08});
+  document.querySelectorAll('.fade-in').forEach(el=>fadeObs.observe(el));
+</script>
+</body>
+</html>
